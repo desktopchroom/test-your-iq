@@ -1,0 +1,214 @@
+/*
+ * Global styles for the Geo Quiz application.  These rules define the
+ * vivid background, typography and layout for the quiz screens as well as
+ * transitions and animations used throughout the app.  The
+ * gradient background animates slowly to create a dynamic atmosphere
+ * without requiring external images.  Buttons and answer cards react to
+ * user interaction through hover and click states, and the progress bar
+ * smoothly fills as the user advances through the questions.
+ */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  /* Animated gradient background */
+  background: linear-gradient(135deg, #0d47a1, #1976d2, #42a5f5, #66bb6a, #ffb74d, #ef5350);
+  background-size: 800% 800%;
+  animation: gradientShift 18s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Container for all screens */
+#app {
+  width: 92%;
+  max-width: 640px;
+}
+
+/* Generic screen wrapper */
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.35);
+  padding: 30px 20px;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.hidden {
+  display: none;
+}
+
+/* Typography for headings */
+.title {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.subtitle {
+  font-size: 1.25rem;
+  font-weight: 400;
+  margin-bottom: 20px;
+  text-align: center;
+  max-width: 80%;
+  line-height: 1.4;
+  color: #f0f8ff;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  margin-top: 16px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  color: #fff;
+  background-image: linear-gradient(90deg, #ff512f, #dd2476);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
+}
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Header within quiz screen */
+.quiz-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.category {
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+  color: #fafafa;
+  letter-spacing: 0.5px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background-color: rgba(255, 255, 255, 0.25);
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background-image: linear-gradient(90deg, #66bb6a, #43a047);
+  transition: width 0.4s ease;
+}
+
+.score {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Question */
+.question {
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+  margin: 10px 0 20px;
+  min-height: 60px;
+  color: #f5f5f5;
+  line-height: 1.4;
+}
+
+/* Answers container */
+.answers {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.answer-btn {
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.8);
+  color: #212121;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  text-align: left;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.answer-btn:hover {
+  background-color: rgba(255, 255, 255, 1);
+  transform: translateY(-2px);
+}
+
+.answer-btn.correct {
+  background-color: #66bb6a !important;
+  color: #ffffff;
+}
+.answer-btn.incorrect {
+  background-color: #e53935 !important;
+  color: #ffffff;
+}
+
+.message {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-top: 20px;
+  min-height: 24px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.congrats-theme {
+  color: #c5e1a5;
+}
+
+.sad-theme {
+  color: #ef9a9a;
+}
+
+@media (max-width: 480px) {
+  .title { font-size: 2.5rem; }
+  .question { font-size: 1.25rem; }
+  .btn { font-size: 0.95rem; padding: 10px 20px; }
+  .answer-btn { font-size: 0.9rem; }
+}

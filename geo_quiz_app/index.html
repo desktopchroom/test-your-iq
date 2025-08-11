@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geo Quiz – Discover the World</title>
+  <!--
+    This application provides a colourful, animated quiz experience.  It pulls
+    50 medium‑difficulty geography questions from the Open Trivia Database
+    (category 22) when the quiz starts.  The app features a start screen,
+    progress tracking, animated feedback for correct and incorrect answers and
+    a results screen.  All layout and interactive elements are built using
+    simple HTML, CSS and vanilla JavaScript.  Feel free to explore the
+    accompanying style.css and script.js files for more detail.
+  -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen">
+      <h1 class="title">Geo Quiz</h1>
+      <p class="subtitle">Test your knowledge of the world!</p>
+      <button id="start-btn" class="btn">Start Quiz</button>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quiz-screen" class="screen hidden">
+      <div class="quiz-header">
+        <div id="question-category" class="category"></div>
+        <div id="progress-bar" class="progress-bar">
+          <div id="progress" class="progress"></div>
+        </div>
+        <div id="score-display" class="score">Score: 0</div>
+      </div>
+      <div id="question-container" class="question"></div>
+      <div id="answers-container" class="answers"></div>
+      <div id="message" class="message"></div>
+      <button id="next-btn" class="btn hidden">Next Question</button>
+    </div>
+
+    <!-- End Screen -->
+    <div id="end-screen" class="screen hidden">
+      <h2>Quiz Completed!</h2>
+      <p id="final-score"></p>
+      <button id="restart-btn" class="btn">Restart Quiz</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
